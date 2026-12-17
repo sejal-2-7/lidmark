@@ -1,0 +1,7 @@
+node_modules/
+/cities/
+/shots/
+*.log
+.DS_Store
+.idea/
+.vscode/

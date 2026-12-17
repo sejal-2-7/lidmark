@@ -1,0 +1,24 @@
+{
+  "name": "lidmark",
+  "version": "0.1.0",
+  "description": "Designs and tests the marks painted on tiffin lids, so every lunchbox gets to the right floor without a computer",
+  "license": "MIT",
+  "author": "Sejal Joshi",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "bin": { "lidmark": "./src/cli.js" },
+  "scripts": {
+    "start": "node src/cli.js serve",
+    "day": "node src/cli.js day",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node scripts/browser-check.js",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "bench": "node scripts/bench.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
