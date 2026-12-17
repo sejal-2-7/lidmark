@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lidmark</title>
+<link rel="icon" href="/web/icon.svg">
+<link rel="stylesheet" href="/web/style.css">
+<script type="module" src="/web/app.js"></script>
+</head>
+<body>
+<header class="dado">
+  <h1>Lidmark</h1>
+  <form id="city-form" class="controls">
+    <label>City
+      <select id="size">
+        <option value="town">Town, 240 boxes</option>
+        <option value="city" selected>City, 2,400 boxes</option>
+        <option value="metro">Metro, 20,000 boxes</option>
+        <option value="file" hidden>From a file</option>
+      </select>
+    </label>
+    <label>Number <input id="seed" type="number" min="0" max="999999" step="1" value="1" required></label>
+    <button type="button" id="another">Another city</button>
+    <button type="button" id="open">Open a city file</button>
+    <button type="button" id="save">Save this city</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </form>
+</header>
+
+<main>
+  <section class="outcome" aria-labelledby="headline">
+    <div aria-live="polite">
+      <h2 id="headline">Working out the morning…</h2>
+      <p id="detail"></p>
+    </div>
+    <fieldset id="marks">
+      <legend>Painted on every lid</legend>
+    </fieldset>
+  </section>
+
+  <div class="work">
+    <section class="map" aria-label="Map of the city">
+      <svg id="map" role="group" aria-label="Railway map. Choose a station to see its rule card."></svg>
+      <p class="hint" id="map-hint">Choose a station to see what its crew has to remember.</p>
+    </section>
+
+    <section class="follow" aria-labelledby="follow-title">
+      <div class="follow-head">
+        <h2 id="follow-title">Follow one box</h2>
+        <form id="box-form">
+          <label>Box <input id="box" type="text" size="7" autocomplete="off" spellcheck="false" maxlength="80"></label>
+          <button type="submit">Follow</button>
+          <button type="button" id="any-box">Any box</button>
+          <button type="button" id="lost-box" hidden>One that went wrong</button>
+        </form>
+      </div>
+      <div class="lid-and-words">
+        <svg id="lid" viewBox="0 0 240 240" role="img"></svg>
+        <div class="now">
+          <p class="time" id="step-time"></p>
+          <p id="step-text"></p>
+          <p class="rule" id="step-rule"></p>
+          <div class="stepper">
+            <button type="button" id="back">Back</button>
+            <button type="button" id="next">Next</button>
+          </div>
+        </div>
+      </div>
+      <ol id="steps"></ol>
+      <p id="ending" class="ending"></p>
+    </section>
+
+    <section class="memory" aria-labelledby="memory-title">
+      <h2 id="memory-title">What people know by heart</h2>
+      <table>
+        <thead><tr><th scope="col">Who</th><th scope="col">Cards</th><th scope="col">Longest card</th><th scope="col">Piles there</th></tr></thead>
+        <tbody id="loads"></tbody>
+      </table>
+      <article id="card" aria-live="polite"></article>
+    </section>
+  </div>
+</main>
+</body>
+</html>
